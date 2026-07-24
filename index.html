@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Login</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f6c529;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+position:relative;
+width:420px;
+background:#fff;
+padding:70px 40px 35px;
+border-radius:12px;
+box-shadow:0 20px 50px rgba(0,0,0,.2);
+animation:fade 1s;
+}
+
+.icon{
+position:absolute;
+top:-38px;
+left:50%;
+transform:translateX(-50%);
+width:78px;
+height:78px;
+border-radius:50%;
+background:#2d3047;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+color:#fff;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+color:#2d3047;
+}
+
+.input-box{
+position:relative;
+margin-bottom:20px;
+}
+
+.input-box i{
+position:absolute;
+left:15px;
+top:50%;
+transform:translateY(-50%);
+color:#666;
+}
+
+.input-box input{
+width:100%;
+padding:15px 45px;
+border:none;
+background:#f1f1f1;
+border-radius:5px;
+font-size:16px;
+outline:none;
+transition:.3s;
+}
+
+.input-box input:focus{
+background:#fff;
+border:2px solid #f6c529;
+}
+
+.toggle{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+color:#666;
+}
+
+.options{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.options a{
+text-decoration:none;
+color:#2d3047;
+font-weight:bold;
+}
+
+.options a:hover{
+color:#f6c529;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+background:#2d3047;
+color:#fff;
+font-size:18px;
+border-radius:5px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1f2234;
+transform:scale(1.02);
+}
+
+.bottom{
+text-align:center;
+margin-top:20px;
+font-size:15px;
+}
+
+.bottom a{
+color:#2d3047;
+font-weight:bold;
+text-decoration:none;
+}
+
+.bottom a:hover{
+color:#f6c529;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:500px){
+
+.container{
+width:92%;
+padding:70px 25px 30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="icon">
+<i class="fa-regular fa-envelope"></i>
+</div>
+
+<h2>Welcome Back</h2>
+
+<form id="loginForm">
+
+<div class="input-box">
+<i class="fa-solid fa-user"></i>
+<input type="text" id="username"
+placeholder="Username" required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+<input type="password"
+id="password"
+placeholder="Password"
+required>
+
+<span class="toggle"
+onclick="togglePassword()">
+
+<i class="fa-solid fa-eye" id="eye"></i>
+
+</span>
+
+</div>
+
+<div class="options">
+
+<label>
+
+<input type="checkbox">
+
+ Remember Me
+
+</label>
+
+<a href="#"
+onclick="forgotPassword()">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+<button type="submit">
+
+LOGIN
+
+</button>
+
+</form>
+
+<div class="bottom">
+
+Don't have an account?
+
+<a href="#"
+onclick="signup()">
+
+Sign Up
+
+</a>
+
+
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let pass=document.getElementById("password");
+
+let eye=document.getElementById("eye");
+
+if(pass.type==="password"){
+
+pass.type="text";
+
+eye.className="fa-solid fa-eye-slash";
+
+}else{
+
+pass.type="password";
+
+eye.className="fa-solid fa-eye";
+
+}
+
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+alert("Login button clicked!");
+
+});
+
+function forgotPassword(){
+
+alert("Forgot Password page clicked.");
+
+}
+
+function signup(){
+
+alert("Sign Up page clicked.");
+
+}
+
+function loginPage(){
+
+alert("Login page clicked.");
+
+}
+
+</script>
+
+</body>
+</html>
